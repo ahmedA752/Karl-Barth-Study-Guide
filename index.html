@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karl Barth: Interactive AO1 Study Guide (Edexcel 9RS0)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FAF9F5;
+      color: #162B4D;
+      line-height: 1.7;
+    }
+
+    /* Focus / Reading Mode overrides for dyslexia & processing ease */
+    body.focus-mode {
+      font-size: 1.15rem;
+      line-height: 1.95;
+      letter-spacing: 0.015em;
+    }
+    body.focus-mode .extract-text {
+      font-size: 1.32rem !important;
+      line-height: 2.05 !important;
+    }
+    body.focus-mode .ao1-body {
+      font-size: 1.15rem !important;
+      line-height: 1.9 !important;
+    }
+    body.focus-mode .non-essential-chrome {
+      display: none !important;
+    }
+
+    /* Smooth highlight transitions */
+    .segment-span {
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border-radius: 0.375rem;
+      padding: 0.125rem 0.35rem;
+    }
+    .segment-1 {
+      background-color: #EFF6FF;
+      border-bottom: 2px solid #1D4ED8;
+    }
+    .segment-1:hover, .segment-1.active-seg {
+      background-color: #DBEAFE;
+      box-shadow: 0 0 0 2px #1D4ED8;
+    }
+
+    .segment-2 {
+      background-color: #FDF2F8;
+      border-bottom: 2px solid #9D174D;
+    }
+    .segment-2:hover, .segment-2.active-seg {
+      background-color: #FCE7F3;
+      box-shadow: 0 0 0 2px #9D174D;
+    }
+
+    .segment-3 {
+      background-color: #ECFDF5;
+      border-bottom: 2px solid #047857;
+    }
+    .segment-3:hover, .segment-3.active-seg {
+      background-color: #D1FAE5;
+      box-shadow: 0 0 0 2px #047857;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1EFE9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-200 selection:text-[#162B4D]">
+
+  <!-- Top Header Bar -->
+  <header class="sticky top-0 z-30 bg-[#162B4D] text-[#FAF9F5] shadow-md border-b border-slate-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Mobile Sidebar Toggle -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle paragraph navigation"
+          class="lg:hidden p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400"
+        >
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+
+        <div>
+          <p class="non-essential-chrome text-xs font-bold uppercase tracking-wider text-amber-400">
+            Pearson Edexcel A Level RS (9RS0) • Christianity Anthology
+          </p>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">
+            Karl Barth: ‘Jesus Christ, the Lord as Servant’
+          </h1>
+        </div>
+      </div>
+
+      <!-- Accessibility & Progress Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span id="headerProgressBadge" class="non-essential-chrome hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-600">
+          Paragraph 1 of 15
+        </span>
+
+        <button
+          id="focusModeToggle"
+          type="button"
+          aria-pressed="false"
+          class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold bg-amber-500 hover:bg-amber-400 text-[#162B4D] shadow-sm transition focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#162B4D] focus:ring-amber-300"
+        >
+          <i class="fa-solid fa-glasses"></i>
+          <span id="focusModeLabel">Focus / Reading Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Container -->
+  <div class="flex-1 max-w-7xl w-full mx-auto flex relative">
+
+    <!-- Mobile Backdrop -->
+    <div
+      id="sidebarBackdrop"
+      class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"
+    ></div>
+
+    <!-- Left Sidebar Navigation -->
+    <aside
+      id="sidebar"
+      class="fixed lg:sticky top-[64px] left-0 z-40 h-[calc(100vh-64px)] w-80 sm:w-88 bg-[#F4F2EC] border-r border-slate-300 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0"
+    >
+      <!-- Search / Filter Input -->
+      <div class="p-4 border-b border-slate-300 bg-[#FAF9F5]">
+        <label for="paragraphSearch" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+          Jump to Paragraph or Keyword
+        </label>
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input
+            id="paragraphSearch"
+            type="text"
+            placeholder="e.g. Judge, resurrection, 7..."
+            class="w-full pl-9 pr-8 py-2.5 text-sm rounded-xl border border-slate-300 bg-white text-[#162B4D] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            aria-label="Clear search"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1"
+          >
+            <i class="fa-solid fa-circle-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Paragraph List Grouped by Section -->
+      <nav id="sidebarList" aria-label="Extract paragraphs" class="flex-1 overflow-y-auto p-3 space-y-5">
+        <!-- Populated dynamically by JS -->
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 px-4 sm:px-8 py-6 sm:py-8">
+
+      <!-- Top Paragraph Header & Prev/Next Bar -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-300">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span id="sectionBadge" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-amber-100 text-amber-900 border border-amber-300">
+              §59. The Obedience of the Son of God
+            </span>
+            <span id="refBadge" class="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-200 text-slate-700">
+              IV.1, 157
+            </span>
+          </div>
+          <h2 id="paragraphHeading" class="text-2xl sm:text-3xl font-extrabold text-[#162B4D] tracking-tight">
+            Paragraph 1 — “That Jesus Christ is very God is shown...”
+          </h2>
+        </div>
+
+        <!-- Prev / Next Navigation Buttons -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button
+            id="prevBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white border border-slate-300 text-[#162B4D] hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed shadow-sm transition flex items-center gap-2"
+          >
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Previous</span>
+          </button>
+          <button
+            id="nextBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#162B4D] text-white hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed shadow-sm transition flex items-center gap-2"
+          >
+            <span>Next</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive View Mode Tabs -->
+      <div role="tablist" aria-label="Study views" class="flex flex-wrap gap-2 mb-6 bg-[#F0EDE4] p-2 rounded-2xl border border-slate-300">
+        <button
+          type="button"
+          role="tab"
+          data-tab="extract"
+          class="view-tab flex-1 min-w-[140px] px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2"
+        >
+          <i class="fa-solid fa-book-open"></i>
+          <span>1. Extract &amp; Key Message</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          data-tab="details"
+          class="view-tab flex-1 min-w-[140px] px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2"
+        >
+          <i class="fa-solid fa-layer-group"></i>
+          <span>2. Level 3 AO1 Details</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          data-tab="memory"
+          class="view-tab flex-1 min-w-[140px] px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2"
+        >
+          <i class="fa-solid fa-diagram-project"></i>
+          <span>3. Visual Memory Map</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          data-tab="practice"
+          class="view-tab flex-1 min-w-[140px] px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2"
+        >
+          <i class="fa-solid fa-pen-to-square"></i>
+          <span>4. 10-Mark Clarify Practice</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          data-tab="all"
+          class="view-tab px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 border border-slate-300"
+        >
+          <i class="fa-solid fa-list-check"></i>
+          <span>All-in-One Scroll</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Content Stage -->
+      <div id="contentStage" class="space-y-8">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Bottom Quick Navigation Footer -->
+      <div class="mt-10 pt-6 border-t border-slate-300 flex flex-wrap items-center justify-between gap-4">
+        <p class="text-sm text-slate-600 font-medium">
+          <i class="fa-solid fa-circle-info text-amber-600 mr-1.5"></i>
+          Edexcel 9RS0 Clarify Questions test <strong>AO1 only</strong> (10 marks): link directly to the extract and sustain specialist terminology.
+        </p>
+        <div class="flex items-center gap-2.5">
+          <button
+            id="bottomPrevBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white border border-slate-300 text-[#162B4D] hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition"
+          >
+            ← Prev Paragraph
+          </button>
+          <button
+            id="bottomNextBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-[#162B4D] text-white hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition"
+          >
+            Next Paragraph →
+          </button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    // Complete dataset for all 15 paragraphs of Karl Barth's 'Jesus Christ, the Lord as Servant'
+    const paragraphsData = [
+      {
+        id: 1,
+        section: "§59. The Obedience of the Son of God",
+        ref: "IV.1, 157",
+        opening: "That Jesus Christ is very God is shown...",
+        keyMessage: "Jesus Christ proves he is truly God by humbling himself as an obedient servant to take humanity's judgment on the cross, before God the Father raises him to secure our redemption.",
+        segments: [
+          "That Jesus Christ is very God is shown in His way into the far country in which He the Lord became a servant.",
+          "For in the majesty of the true God it happened that the eternal Son of the eternal Father became obedient by offering and humbling Himself to be the brother of man, to take His place with the transgressors, to judge him by judging Himself and dying in his place.",
+          "But God the Father raised Him from the dead, and in so doing recognised and gave effect to His death and passion as a satisfaction made for us, as our conversion to God, and therefore as our redemption from death to life."
+        ],
+        points: [
+          {
+            title: "1. Incarnation & Obedient Servant",
+            quote: "very God... way into the far country... became a servant",
+            plain: "Even though God is totally separate from creation, Jesus (true God and true man) freely humbled himself to enter our sinful world.",
+            ao1: "Barth teaches there is an 'infinite qualitative distinction' between transcendent God in eternity and humans in time/space. Yet in the reality of the incarnation, Jesus—true God and true man—was obedient to the Father (Philippians 2:6–8), entering the 'far country' of human sinfulness.",
+            terms: ["Infinite qualitative distinction", "Transcendence", "Reality of the incarnation", "Obedient servant"],
+            hookTitle: "STEP DOWN",
+            hookDesc: "God enters our sinful 'far country' as a humble servant."
+          },
+          {
+            title: "2. The 'Judge Judged in Our Place'",
+            quote: "take His place with the transgressors... dying in his place",
+            plain: "As God, Jesus had the right to judge human sin, but instead he stepped into our shoes and took the punishment we deserved.",
+            ao1: "Because of the guilt of Adam's sin and human disobedience, humanity stood under God's righteous judgement (Romans 3:10–18). As divine, Jesus is our Judge; yet by taking human flesh, he became 'the judge judged in our place'—an act of substitution bearing the guilt he did not share.",
+            terms: ["Judge judged in our place", "Substitution", "Guilt of Adam's sin", "Divine judgement"],
+            hookTitle: "STEP IN",
+            hookDesc: "The divine Judge takes the sinner's punishment on the cross."
+          },
+          {
+            title: "3. Objective Redemption by Grace",
+            quote: "raised Him from the dead... satisfaction made for us",
+            plain: "By raising Jesus from the dead, God proved Jesus's death worked—giving us forgiveness as a free gift without human effort.",
+            ao1: "Reflecting the Reformed tradition, salvation is an objective event achieved by God's grace alone (Romans 3:28), not human merit or good works. Through Jesus's historical death and resurrection, God reconciles fallen humanity and restores our relationship with him.",
+            terms: ["Objective events", "Grace alone", "Reformed tradition", "Reconciliation", "Salvation history"],
+            hookTitle: "LIFT UP",
+            hookDesc: "Resurrection confirms our forgiveness as God's free gift."
+          }
+        ],
+        question: "Clarify the ideas illustrated in this passage about Karl Barth’s understanding of the atonement. [10]"
+      },
+      {
+        id: 2,
+        section: "1. The Way of the Son of God into the Far Country",
+        ref: "IV.1, 157",
+        opening: "The atonement (reconciliation) is history...",
+        keyMessage: "Reconciliation is a real historical event centered on Jesus Christ, who unites God and humanity so we can both know God and be saved.",
+        segments: [
+          "The atonement (reconciliation) is history, the very special history of God with man and of man with God. It is the most basic thing of every person's history.",
+          "Noetically it is history about Jesus Christ; ontically, Jesus Christ's own history. It is the basis of existence and the possibility of knowledge and decision.",
+          "Jesus Christ is himself God and man; in him the two found each other again."
+        ],
+        points: [
+          {
+            title: "1. Atonement as Objective History",
+            quote: "atonement (reconciliation) is history... God with man",
+            plain: "Salvation is not a myth or nice moral symbol; it happened in real human history through God's actions.",
+            ao1: "Barth insists that what is recorded in Scripture—the incarnation, death, and resurrection—are objective events in salvation history. God enters human time and space to actively reconcile fallen humanity back into a right relationship with himself.",
+            terms: ["Salvation history", "Objective events", "Reconciliation", "Time and space"],
+            hookTitle: "REAL EVENT",
+            hookDesc: "Salvation is real history, not just a symbol or idea."
+          },
+          {
+            title: "2. Knowledge & Reality in Christ",
+            quote: "Noetically... about Jesus Christ; ontically, Jesus Christ's own history",
+            plain: "'Noetically' means how we know God; 'ontically' means what actually happened. Both come solely from Jesus Christ.",
+            ao1: "For Barth, 'theology is Christology': human beings can only know God's nature ('noetically') because God chose to reveal himself in the Word of God, Jesus Christ. Equally, our actual salvation ('ontically') rests entirely on what Christ objectively achieved in his own life and death.",
+            terms: ["Theology is Christology", "Revelation", "Word of God", "Objective reality"],
+            hookTitle: "KNOW & BE SAVED",
+            hookDesc: "We only know God and get saved through Jesus."
+          },
+          {
+            title: "3. God and Humanity Reunited",
+            quote: "Jesus Christ is himself God and man; in him the two found each other again",
+            plain: "Because Jesus is fully God and fully human, he bridges the massive gap caused by human sin.",
+            ao1: "Sin separated humanity from our transcendent Creator across an 'infinite qualitative distinction'. Because Jesus was both true God and true man in the reality of the incarnation, he alone could act as saviour and reunite God and fallen humanity.",
+            terms: ["True God and true man", "Reality of the incarnation", "Infinite qualitative distinction"],
+            hookTitle: "THE BRIDGE",
+            hookDesc: "True God + True Man brings God and humans back together."
+          }
+        ],
+        question: "Clarify the ideas illustrated in this passage about how Barth understands Jesus's role in reconciliation. [10]"
+      },
+      {
+        id: 3,
+        section: "1. The Way of the Son of God into the Far Country",
+        ref: "IV.1, 157",
+        opening: "The first aspect of reconciliation is...",
+        keyMessage: "Atonement begins with God's free, humble grace in Jesus Christ, who is truly the divine Lord and Judge precisely in his obedience to the Father.",
+        segments: [
+          "The first aspect of reconciliation is that condescension in which God interests Himself in man in Jesus Christ. The atonement is an act of grace, of God's free will, not of human deserving. God acknowledges man. God is not proud but humble.",
+          "Therefore, 'Jesus Christ, the Lord as Servant,' and 'The Obedience of the Son of God.' Jesus Christ is very God in that as the Son he willed to be obedient to the Father.",
+          "Jesus Christ was fully human, but qualitatively different. He is the Lord, Lawgiver, and Judge; He is the Christ, the Kyrios, the Son of Man, and the Son of God. These are not Christian concepts of Christ, but Christ himself in his revelation and being."
+        ],
+        points: [
+          {
+            title: "1. Humble Grace, Not Human Merit",
+            quote: "act of grace, of God's free will, not of human deserving",
+            plain: "Humans cannot earn salvation by being good; God humbly chooses to reach down to us as a free gift.",
+            ao1: "Although God could rightfully withdraw his favour from sinful humanity, Barth describes God as an interested and loving God. Following the Reformed tradition, salvation relies solely on God's free grace (Romans 3:28), never on human merit or good works.",
+            terms: ["Grace alone", "Reformed tradition", "Interested and loving God", "Human sinfulness"],
+            hookTitle: "FREE GIFT",
+            hookDesc: "God reaches down in love; humans cannot earn it."
+          },
+          {
+            title: "2. True Deity Shown in Obedience",
+            quote: "very God in that as the Son he willed to be obedient to the Father",
+            plain: "Jesus does not stop being God when he obeys; his humble obedience proves he is truly God.",
+            ao1: "Drawing on Philippians 2:6–8, Barth argues that Jesus did not use equality with God to his own advantage, but humbled himself as an obedient servant. Being true God is revealed directly through the Son's willing obedience to the Father.",
+            terms: ["Obedience of the Son", "Philippians 2:6–8", "True God and true man", "Servant"],
+            hookTitle: "HUMBLE LORD",
+            hookDesc: "Jesus shows he is God by choosing to obey."
+          },
+          {
+            title: "3. Objective Divine Titles, Not Human Ideas",
+            quote: "Lord, Lawgiver, and Judge... not Christian concepts... but Christ himself",
+            plain: "Titles like 'Lord' and 'Judge' are not just human labels or metaphors—they describe who Jesus really is.",
+            ao1: "Barth rejects reducing Jesus to a mere human teacher of enlightened values. His divinity gives him the real, objective role of Lord and Judge of human conduct, known through God's self-revelation in Scripture rather than human invention.",
+            terms: ["Judge of human conduct", "Revelation", "Word of God", "Objective reality"],
+            hookTitle: "REAL TITLES",
+            hookDesc: "'Lord' and 'Judge' are real truths, not human labels."
+          }
+        ],
+        question: "Clarify the ideas illustrated in this passage about Karl Barth’s understanding of the nature and work of Jesus. [10]"
+      },
+      {
+        id: 4,
+        section: "1. The Way of the Son of God into the Far Country",
+        ref: "IV.1, 157",
+        opening: "It is as the man Jesus that he is...",
+        keyMessage: "Jesus's divine glory is hidden inside his lowly human life because true lordship is shown through complete obedience.",
+        segments: [
+          "It is as the man Jesus that he is the Messiah, the Kyrios, the Son or the Word of God.",
+          "This is a concealing of his being.",
+          "Jesus is Lord, not as an earthly lord, but as the man who wills only to be obedient."
+        ],
+        points: [
+          {
+            title: "1. The Word of God in Human Flesh",
+            quote: "as the man Jesus that he is... the Word of God",
+            plain: "We do not look past Jesus's humanity to find God—the human Jesus himself is God's Word.",
+            ao1: "For Barth, theology is Christology: Christian understanding of God comes exclusively through the revelation of the Word of God, Jesus Christ. In the reality of the incarnation, the man Jesus is fully and objectively the Son of God.",
+            terms: ["Word of God", "Theology is Christology", "Reality of the incarnation", "Revelation"],
+            hookTitle: "GOD IN FLESH",
+            hookDesc: "The human Jesus is the one Word of God."
+          },
+          {
+            title: "2. Divine Glory Concealed in Humanity",
+            quote: "This is a concealing of his being",
+            plain: "Because God is transcendent and hidden, people looking at Jesus only see an ordinary man unless God reveals his divinity.",
+            ao1: "Because of the infinite qualitative distinction between transcendent God and human perception, God's majesty is veiled in human flesh. Human intellect or philosophy cannot uncover God's nature unaided; God is known only through his chosen self-revelation.",
+            terms: ["Transcendence", "Infinite qualitative distinction", "Revelation", "Mystery"],
+            hookTitle: "HIDDEN GLORY",
+            hookDesc: "God's majesty is veiled inside an ordinary human life."
+          },
+          {
+            title: "3. Lordship Redefined as Obedience",
+            quote: "not as an earthly lord, but as the man who wills only to be obedient",
+            plain: "Unlike human rulers who boss people around, Jesus rules as Lord by humbly obeying God's saving will.",
+            ao1: "Echoing Philippians 2:6–8, Barth contrasts earthly power with divine humility. Jesus's authority as Lord and Saviour is exercised through his total obedience to the Father's command, reversing human sinfulness (which Barth defines as acting against God's will).",
+            terms: ["Obedience", "Philippians 2:6–8", "Sin as disobedience", "Humility"],
+            hookTitle: "TRUE POWER",
+            hookDesc: "Jesus rules by serving, not like an earthly king."
+          }
+        ],
+        question: "Clarify the ideas illustrated in this passage about how God is revealed in Jesus Christ. [10]"
+      },
+      {
+        id: 5,
+        section: "1. The Way of the Son of God into the Far Country",
+        ref: "IV.1, 157",
+        opening: "The true God is obedient...",
+        keyMessage: "Being the suffering servant is not an accident or external requirement forced on God—it is part of God's own loving nature.",
+        segments: [
+          "The true God is obedient.",
+          "That is, he is the suffering servant of God,",
+          "necessarily, essentially, and without meaning or purpose [imposed from outside]."
+        ],
+        points: [
+          {
+            title: "1. Obedience Within the True God",
+            quote: "The true God is obedient",
+            plain: "Obeying does not make Jesus less than God; humble obedience belongs to who the true God is.",
+            ao1: "Barth insists that Jesus is truly divine even in his submission to the Father. Rather than contradicting God's majesty, the Son's obedience reveals the true nature of God as an interested, loving, and self-giving Creator.",
+            terms: ["True God and true man", "Obedience of the Son", "Nature of God", "Revelation"],
+            hookTitle: "GOD OBEYS",
+            hookDesc: "Obedience belongs to the true God, not a lesser being."
+          },
+          {
+            title: "2. The Suffering Servant",
+            quote: "he is the suffering servant of God",
+            plain: "God himself willingly takes on the role of the suffering servant to rescue fallen humanity.",
+            ao1: "Grounded in Scripture (Philippians 2:6–8), Barth shows that God takes upon himself the responsibility for reconciling fallen humanity. God does not stand aloof from human guilt, but enters suffering in the person of Jesus.",
+            terms: ["Suffering servant", "Philippians 2:6–8", "Reconciliation", "Incarnation"],
+            hookTitle: "SUFFERING SERVANT",
+            hookDesc: "God personally steps into suffering to save us."
+          },
+          {
+            title: "3. Essential to God's Loving Nature",
+            quote: "necessarily, essentially, and without meaning or purpose [from outside]",
+            plain: "Nothing outside God forced him to save us; God chose to suffer out of his own free, loving nature.",
+            ao1: "Barth emphasizes that salvation is an act of God's free grace, never forced by human deserving or external necessity. In Jesus's life and death, Christians see God's own chosen intention to forgive and reconcile sinners.",
+            terms: ["Grace alone", "Free gift", "Salvation history", "Objective reality"],
+            hookTitle: "FREE CHOICE",
+            hookDesc: "Nothing forced God; love alone moved him to act."
+          }
+        ],
+        question: "Clarify the ideas illustrated in this passage about Karl Barth’s understanding of the nature of God. [10]"
+      },
+      {
+        id: 6,
+        section: "1. The Way of the Son of God into the Far Country",
+        ref: "IV.1, 157",
+        opening: "The Word became Jewish flesh...",
+        keyMessage: "In becoming real Jewish flesh, God took humanity's sin and negation onto himself so that sinners could be reconciled.",
+        segments: [
+          "The Word became Jewish flesh. The history of redemption is essentially the history of the passion. Old Testament counters Docetism. That the grace and work and revelation of God has the character of election shows that God is already on his way into the far country.",
+          "Old Testament tells of flesh: unfaithful, disobedient, fall, sin, enmity versus God.",
+          "In Jesus, God himself made himself the object of this accusation and willed to confess himself a sinner. Moreover, the man who negates God is the man negated by God."
+        ],
+        points: [
+          {
+            title: "1. Real Historical Flesh & Suffering",
+            quote: "The Word became Jewish flesh... history of the passion",
+            plain: "Jesus was a real historical Jewish man who genuinely suffered, not a spirit who only looked human.",
+            ao1: "Barth grounds salvation in concrete biblical history: the incarnation and passion of Jesus were real, objective events recorded in Scripture. Rejecting any view that denies Jesus's true humanity, Barth stresses that redemption happens through Jesus's real suffering.",
+            terms: ["Reality of the incarnation", "Word of God", "Objective events", "Scripture"],
+            hookTitle: "REAL FLESH",
+            hookDesc: "Jesus was a real human who genuinely suffered."
+          },
+          {
+            title: "2. Fallen Humanity's Disobedience",
+            quote: "flesh: unfaithful, disobedient, fall, sin, enmity versus God",
+            plain: "Humanity is naturally sinful and rebels against God's commands, placing us under God's judgement.",
+            ao1: "Barth defines sin specifically as acting against the will and command of God. Following Paul's teaching in Romans 3:10–18 and Romans 5:12–21, all humanity shares in the guilt of Adam's sin and stands alienated from God.",
+            terms: ["Sin as disobedience", "Guilt of Adam's sin", "Romans 3:10–18", "Fallen humanity"],
+            hookTitle: "HUMAN GUILT",
+            hookDesc: "All humans rebel against God and face judgement."
+          },
+          {
+            title: "3. God Takes the Sinner's Accusation",
+            quote: "made himself the object of this accusation... negated by God",
+            plain: "Even though Jesus never sinned, he took full responsibility for human guilt and faced God's 'No' in our place.",
+            ao1: "Barth teaches that Jesus took on human guilt even though he did not share in it. By standing in the place of guilty sinners, Jesus allowed God's righteous judgement against human rebellion to fall upon himself as our substitute.",
+            terms: ["Substitution", "Human guilt", "Judge judged in our place", "Divine judgement"],
+            hookTitle: "TAKES THE BLAME",
+            hookDesc: "Innocent Jesus accepts the guilty verdict for us."
+          }
+        ],
+        question: "Clarify the ideas illustrated in this passage about Barth’s view of human sinfulness and substitution. [10]"
+      },
+      {
+        id: 7,
+        section: "1. The Way of the Son of God into the Far Country",
+        ref: "IV.1, 157–158",
+        opening: "The Son of God was a man...",
+        keyMessage: "On the cross, God the Son willingly endured the divine judgement against human sin, revealing his true divinity in his self-humiliation.",
+        segments: [
+          "The Son of God was a man; he stands under the wrath and judgment of God, he is broken and destroyed on God; he concedes that the Father is right in the will and action which leads him to the cross.",
+          "In him God did not merely affirm the divine sentence on man but allowed it to be fulfilled on himself. God bears the bitterness of the suffering.",
+          "In short, in Jesus Christ the Lord is a servant, a slave. Therein can be learned the meaning of the deity of Jesus Christ. That he is God can be known in his becoming flesh."
+        ],
+        points: [
+          {
+            title: "1. Standing Under God's Righteous Judgement",
+            quote: "stands under the wrath and judgment of God... concedes that the Father is right",
+            plain: "Jesus accepted that God's judgement against human sin is completely fair and let it fall on himself.",
+            ao1: "Because God created the world, he rightfully judges human disobedience and guilt (Romans 3:10–18). As true man, Jesus willingly submitted to the Father's just sentence on the cross, acting as 'the judge judged in our place'.",
+            terms: ["Judge judged in our place", "Divine judgement", "Human guilt", "Obedience"],
+            hookTitle: "ACCEPTS VERDICT",
+            hookDesc: "Jesus agrees God's judgement is fair and bears it."
+          },
+          {
+            title: "2. God Bears the Sentence Himself",
+            quote: "allowed it to be fulfilled on himself. God bears the bitterness of the suffering",
+            plain: "God did not just demand a punishment from afar; God personally suffered the penalty in Jesus.",
+            ao1: "In Barth's substitution model of atonement, God takes upon himself the responsibility for reconciling fallen humanity. Rather than leaving sinners to face eternal death, God bears the punishment deserved by others.",
+            terms: ["Substitution", "Reconciliation", "Atonement", "True God and true man"],
+            hookTitle: "GOD BEARS IT",
+            hookDesc: "God doesn't stand aloof—he suffers the penalty himself."
+          },
+          {
+            title: "3. Deity Known Through Humiliation",
+            quote: "the Lord is a servant, a slave. Therein can be learned... the deity of Jesus Christ",
+            plain: "We discover what it truly means for Jesus to be God by looking at him becoming a humble servant on the cross.",
+            ao1: "Echoing Philippians 2:6–8, Barth argues that theology is Christology: we know God's true nature only through the Word made flesh. Jesus's self-humiliation as a servant reveals, rather than hides, his divine power to save.",
+            terms: ["Theology is Christology", "Philippians 2:6–8", "Reality of the incarnation", "Revelation"],
+            hookTitle: "GLORY IN LOWLINESS",
+            hookDesc: "Jesus's divinity shines clearest in his humble service."
+          }
+        ],
+        question: "Clarify the ideas illustrated in this passage about how Jesus's death brings about atonement. [10]"
+      },
+      {
+        id: 8,
+        section: "1. The Way of the Son of God into the Far Country",
+        ref: "IV.1, 158",
+        opening: "Becoming and existing in the flesh...",
+        keyMessage: "God remains fully God while entering our broken world in Jesus, acting out of pure divine love rather than any contradiction in God's nature.",
+        segments: [
+          "Becoming and existing in the flesh include His obedience of suffering, i.e., (1) the obedience of the Son to the Father, shown (2) in his self-humiliation, his way into the far country, fulfilled in his death on the cross.",
+          "That 'the Word was made flesh' is a free divine activity. God remains God in his humiliation. He went into a strange land, but he never became a stranger to Himself. (Obviously, if God were not truly in Christ, there would be no reconciliation.)",
+          "Still, this is a bold claim. How is this not blasphemous? (a) Utter paradox; God against God (Barth rejects this) (b) No paradox in God. In Jesus Christ, God put into effect the freedom of his divine love. So this corresponds to his nature."
+        ],
+        points: [
+          {
+            title: "1. Obedience Fulfilled on the Cross",
+            quote: "obedience of the Son to the Father... fulfilled in his death on the cross",
+            plain: "Jesus's whole human life of humble obedience reached its climax when he died on the cross for us.",
+            ao1: "Reflecting Philippians 2:6–8, Jesus humbled himself by becoming obedient even to death on a cross. Through this obedience, Jesus reversed the disobedience of Adam (Romans 5:12–21) and opened the way to salvation.",
+            terms: ["Obedience of the Son", "Philippians 2:6–8", "Romans 5:12–21", "Salvation history"],
+            hookTitle: "OBEDIENT TO DEATH",
+            hookDesc: "Jesus's obedience reaches its peak on the cross."
+          },
+          {
+            title: "2. Fully God in the Incarnation",
+            quote: "God remains God in his humiliation... if God were not truly in Christ, there would be no reconciliation",
+            plain: "Only because Jesus was truly God as well as truly human could his death actually save the whole world.",
+            ao1: "Barth insists on the reality of the incarnation: Jesus was both true God and true man, and it is precisely because he was God that his death could substitute for the sins of all humanity and reconcile us to the Father.",
+            terms: ["Reality of the incarnation", "True God and true man", "Substitution", "Reconciliation"],
+            hookTitle: "FULLY GOD",
+            hookDesc: "Only if God is truly in Christ can our sins be forgiven."
+          },
+          {
+            title: "3. Harmony of Divine Love, Not Paradox",
+            quote: "No paradox in God. In Jesus Christ, God put into effect the freedom of his divine love",
+            plain: "The cross is not God fighting against himself; it is God freely expressing his loving nature to rescue us.",
+            ao1: "Barth rejects the idea that the cross divides God against himself. Instead, Jesus's self-humiliation is the free, harmonious outworking of God's nature as an interested and loving God who offers humanity forgiveness.",
+            terms: ["Interested and loving God", "Grace alone", "Nature of God", "Revelation"],
+            hookTitle: "PURE LOVE",
+            hookDesc: "The cross shows God's unified love, not a split in God."
+          }
+        ],
+        question: "Clarify the ideas illustrated in this passage about Barth’s understanding of the incarnation and divine love. [10]"
+      },
+      {
+        id: 9,
+        section: "1. The Way of the Son of God into the Far Country",
+        ref: "IV.1, 158–159",
+        opening: "Obedience. The humility of Christ...",
+        keyMessage: "Atonement is the work of the one triune God—Father, Son, and Holy Spirit—acting in complete unity in the humiliated man Jesus of Nazareth.",
+        segments: [
+          "Obedience. The humility of Christ is proper, not alien, to him. It is also a matter of obedience and free choice. This obedience within God confronts us with the mystery of the deity of Christ.",
+          "Three presuppositions regarding this: (a) The subject of reconciliation is Jesus Christ, the mediator... (b) The subject of the atonement as an event in the world... (c) It is a matter of the one true God being himself the subject of the act of atonement in such a way that his presence and action as the Reconciler of the world coincide and are indeed identical with the existence of the humiliated and lowly and obedient man Jesus of Nazareth.",
+          "The cross shows the true humiliation of God... God is the one God in self-repetition, in three modes of being... He is not threefold but triune. Jesus Christ is the Son of God in that Jesus Christ is the one who humbles himself and is obedient in humility. In rendering obedience as he does, he does something only God can do."
+        ],
+        points: [
+          {
+            title: "1. Humility & Free Choice Within God",
+            quote: "humility of Christ is proper, not alien, to him... obedience and free choice",
+            plain: "Humble obedience is not beneath Jesus; it is a free choice that reveals the mystery of his divine nature.",
+            ao1: "Barth stresses that aspects of God's nature remain a mystery beyond human perception, yet Scripture reveals that humility and free obedience belong genuinely to the Son of God (Philippians 2:6–8).",
+            terms: ["Mystery of God", "Obedience of the Son", "Philippians 2:6–8", "Revelation"],
+            hookTitle: "FREE HUMILITY",
+            hookDesc: "Humble obedience is Jesus's free, divine choice."
+          },
+          {
+            title: "2. God's Action Identical with Jesus of Nazareth",
+            quote: "Reconciler of the world... identical with the existence of the humiliated... Jesus of Nazareth",
+            plain: "What the human Jesus did in history is literally God's own saving action in our world.",
+            ao1: "For Barth, the incarnation, death, and resurrection of Jesus of Nazareth are objective historical events in which God himself acts as Reconciler. Because Jesus is true God and true man, his earthly obedience directly accomplishes our salvation.",
+            terms: ["Objective events", "Reality of the incarnation", "True God and true man", "Reconciliation"],
+            hookTitle: "GOD IN ACTION",
+            hookDesc: "Jesus's earthly life is God's own saving work."
+          },
+          {
+            title: "3. Unity of the Triune God",
+            quote: "one God in self-repetition, in three modes of being... Father and Son are one",
+            plain: "Father, Son, and Holy Spirit are one united God working together in love to save humanity.",
+            ao1: "Barth affirms the classical Christian doctrine of the Trinity: God is one God existing in three modes of being (Father, Son, and Holy Spirit) bound together in mutual love. Thus, in humbling himself, the Son does something only the one true God can do.",
+            terms: ["Triune God", "Trinity", "Father, Son and Holy Spirit", "One true God"],
+            hookTitle: "ONE TRIUNE GOD",
+            hookDesc: "Father, Son, and Spirit act as one to rescue us."
+          }
+        ],
+        question: "Clarify the ideas illustrated in this passage about how Barth relates the Trinity and obedience to atonement. [10]"
+      },
+      {
+        id: 10,
+        section: "2. The Judge Judged in our Place",
+        ref: "IV.1, 211",
+        opening: "Cur Deus homo? Why become a servant?...",
+        keyMessage: "God did not have to save us, but out of pure loyal love he freely chose to enter humanity's desperate situation and share our suffering.",
+        segments: [
+          "Cur Deus homo? Why become a servant? What purpose, end, scope, meaning. It is an outward activation and revelation of the whole inward riches of his deity in all its height and depth; God hastens to the help of the world as its loyal Creator, taking up its cause.",
+          "There is no necessity to this. God became man because the salvation of the world is included in the self-purposiveness of this divine action. Deus pro nobis did not have to be, but is.",
+          "How? God took it upon himself to share with Israel its place, status, and situation by making them his own. God has not abandoned the world and man in the unlimited need of his situation, but He willed to bear this need as his own, he took it upon himself, and he cries with man in this need."
+        ],
+        points: [
+          {
+            title: "1. Loyal Creator Revealing His Love",
+            quote: "revelation of the whole inward riches of his deity... loyal Creator",
+            plain: "Becoming human reveals the full depth of God's loving character as a Creator who refuses to give up on us.",
+            ao1: "Although God created the world and can judge human sinfulness, Barth presents God as an interested and loving Creator. Through revelation in Christ, God displays his mercy and takes up humanity's cause.",
+            terms: ["Revelation", "Interested and loving God", "Creator", "Salvation history"],
+            hookTitle: "LOYAL CREATOR",
+            hookDesc: "God refuses to abandon the world he made."
+          },
+          {
+            title: "2. Free Grace ('God For Us'), Not Necessity",
+            quote: "There is no necessity to this... Deus pro nobis did not have to be, but is",
+            plain: "God owed us nothing—'Deus pro nobis' ('God for us') happened purely because God freely chose to love us.",
+            ao1: "Echoing the Reformed tradition, Barth stresses that salvation is a free gift of God's grace (Romans 3:28), not something humans deserve or can compel from God. God freely chooses to be 'for us' in Jesus Christ.",
+            terms: ["Grace alone", "Free gift", "Reformed tradition", "Salvation"],
+            hookTitle: "GOD FOR US",
+            hookDesc: "Nothing forced God; he freely chose to be for us."
+          },
+          {
+            title: "3. Sharing Humanity's Desperate Need",
+            quote: "not abandoned the world... willed to bear this need as his own",
+            plain: "Instead of leaving us stuck in sin and guilt, God stepped into our shoes and carried our burden as his own.",
+            ao1: "Barth teaches that humanity was helpless under the guilt of Adam's sin and divine judgement. In the incarnation, God shared Israel's and humanity's fallen condition, taking upon himself the responsibility for reconciling us.",
+            terms: ["Incarnation", "Human guilt", "Reconciliation", "Fallen humanity"],
+            hookTitle: "SHARES OUR NEED",
+            hookDesc: "God steps into our broken situation and carries it."
+          }
+        ],
+        question: "Clarify the ideas illustrated in this passage about why God became human in Jesus Christ. [10]"
+      },
+      {
+        id: 11,
+        section: "2. The Judge Judged in our Place",
+        ref: "IV.1, 211",
+        opening: "Secondly, God exposed himself to...",
+        keyMessage: "Jesus saves humanity precisely by acting as our divine Judge—taking our guilty place himself so our sinful rebellion is destroyed and we are reconciled to God.",
+        segments: [
+          "Secondly, God exposed himself to, and withstood, temptation. But why? The Father sent the son to be the savior of the world. But we must say that he is the savior in so far as he is the Judge. He exercises the judgment of God. Serious situation. It is because of fault and evil that God encounters man in the flesh. Jesus Christ became man in order to judge the world; to judge it to show his grace, to save us by our destruction.",
+          "What took place? The Son of God fulfilled the righteous judgment on us men by Himself taking our place as man and in our place undergoing the judgment under which we had passed.",
+          "In His doing this for us, there came to pass our reconciliation with God. God became man that he might do this and bring about our reconciliation and conversion. All this came to pass as the history of Jesus Christ."
+        ],
+        points: [
+          {
+            title: "1. Saviour Because He Is the Judge",
+            quote: "he is the savior in so far as he is the Judge... because of fault and evil",
+            plain: "Because human sin is so serious, Jesus rescues us by confronting and judging evil—not ignoring it.",
+            ao1: "Barth views human sinfulness (acting against God's command) as a grave reality that brings humanity under God's righteous judgement (Romans 3:10–18). Because Jesus is divine, he holds the authority as Judge of human conduct.",
+            terms: ["Judge of human conduct", "Sin as disobedience", "Divine judgement", "Romans 3:10–18"],
+            hookTitle: "SAVIOUR-JUDGE",
+            hookDesc: "Jesus saves us by dealing seriously with human sin."
+          },
+          {
+            title: "2. Undergoing Judgement in Our Place",
+            quote: "taking our place as man and in our place undergoing the judgment",
+            plain: "Instead of punishing us, the divine Judge stepped into the dock and took the sentence we deserved.",
+            ao1: "This is the core of Barth's substitution theory: Jesus is 'the judge judged in our place'. By taking human form and dying on the cross, he took the punishment deserved by sinful humanity despite sharing none of our guilt.",
+            terms: ["Judge judged in our place", "Substitution", "Human guilt", "Reality of the incarnation"],
+            hookTitle: "TAKES THE SENTENCE",
+            hookDesc: "The Judge steps into the dock and takes our punishment."
+          },
+          {
+            title: "3. Historical Reconciliation Achieved",
+            quote: "In His doing this for us, there came to pass our reconciliation with God",
+            plain: "Because Jesus took our punishment in real history, our broken relationship with God is completely healed.",
+            ao1: "For Barth, reconciliation is an objective historical achievement in the life and death of Jesus Christ. Through Jesus's obedience (Romans 5:12–21), fallen humanity is forgiven and brought back into a right relationship with God.",
+            terms: ["Reconciliation", "Objective events", "Romans 5:12–21", "Salvation history"],
+            hookTitle: "PEACE RESTORED",
+            hookDesc: "Jesus's real-life sacrifice heals our bond with God."
+          }
+        ],
+        question: "Clarify the ideas illustrated in this passage about Barth’s concept of 'the judge judged in our place'. [10]"
+      },
+      {
+        id: 12,
+        section: "2. The Judge Judged in our Place",
+        ref: "IV.1, 211–212",
+        opening: "'The Judge judged for us.' This does not...",
+        keyMessage: "Jesus acts as our Representative and Substitute—taking our place as Judge, sinner, crucified sacrifice, and righteous man without needing any human cooperation.",
+        segments: [
+          "'The Judge judged for us.' This does not mean a general 'with us'! 'Jesus Christ for us' means this one true man Jesus Christ has taken the place of us men, of many, in all the authority and omnipotence of the one true God, in order to act in our name and therefore validly and effectively for us... representing us without any cooperation on our part. He is our Representative and Substitute.",
+          "(1) Jesus Christ was and is 'for us' in that He took our place as our Judge... (2) He took the place of us sinners. He does not come to sin, but to accept responsibility for what we do...",
+          "(3) He suffered and was crucified and died... (4) He has done this before God and has therefore done right... Jesus Christ took our place as Judge; he took our place as the judged; he was judged in our place; he acted justly in our place. He was the Judge judged in our place."
+        ],
+        points: [
+          {
+            title: "1. Representative & Substitute Without Human Help",
+            quote: "representing us without any cooperation on our part. He is our Representative and Substitute",
+            plain: "Jesus didn't just cheer us on; he stood in for us completely, doing everything needed for salvation on his own.",
+            ao1: "In line with the Reformed tradition, Barth insists salvation does not rely on human merit or cooperation, but solely on God's grace (Romans 3:28). Because Jesus is true God and true man, he validly acts in our place as our Substitute.",
+            terms: ["Substitution", "Grace alone", "Reformed tradition", "True God and true man"],
+            hookTitle: "SOLO RESCUE",
+            hookDesc: "Jesus saves us completely without human help."
+          },
+          {
+            title: "2. Innocent Christ Accepts Responsibility for Sin",
+            quote: "He does not come to sin, but to accept responsibility for what we do",
+            plain: "Jesus remained completely sinless, yet he owned our guilt so that sin loses its hold over us.",
+            ao1: "Barth explains that Jesus took on human guilt even though he did not share in it. By accepting responsibility for humanity's rebellion (Romans 5:12–21), he bore the punishment deserved by others and broke the power of sin.",
+            terms: ["Human guilt", "Romans 5:12–21", "Sin as disobedience", "Substitution"],
+            hookTitle: "OWNS OUR GUILT",
+            hookDesc: "Sinless Jesus takes full responsibility for our wrongdoing."
+          },
+          {
+            title: "3. Righteous Obedience on the Cross",
+            quote: "suffered and was crucified... done right... Judge judged in our place",
+            plain: "On the cross, Jesus lived and died as the one truly obedient, righteous human being on our behalf.",
+            ao1: "Through his obedience unto death (Philippians 2:6–8), Jesus fulfilled God's righteous command where Adam and all humanity had failed. Thus 'the judge judged in our place' secures our justification and reconciliation with God.",
+            terms: ["Judge judged in our place", "Obedience", "Philippians 2:6–8", "Reconciliation"],
+            hookTitle: "RIGHTEOUS ACT",
+            hookDesc: "Jesus obeys perfectly and dies in our place."
+          }
+        ],
+        question: "Clarify the ideas illustrated in this passage about Jesus as humanity’s Representative and Substitute. [10]"
+      },
+      {
+        id: 13,
+        section: "3. The Verdict of the Father",
+        ref: "IV.1, 283",
+        opening: "Transition, questions: How do we build...",
+        keyMessage: "The real barrier between us and Christ is not time or history, but human sin versus God's grace—which was resolved once and for all when we died with Christ on the cross.",
+        segments: [
+          "Transition, questions: How do we build on this Christological basis?... For there is a great gulf between 'Christ for us' and ourselves. (a) Special case of problem of time; of faith and history...",
+          "(b) But this is not the main offense of the atonement... The real scandal is in the Christ occurrence, the atonement itself. The real distance is between God and man. (1) God for man, order (2) man against God, disorder...",
+          "that Christ had died for us does not mean that we do not have to die, but that we have died in and with him. The 'for us' of the cross includes the terrible 'against us.' In Jesus Christ, judgment, death and end have come to us once for all."
+        ],
+        points: [
+          {
+            title: "1. The Real Gap Is Sin, Not Time",
+            quote: "The real distance is between God and man. (1) God for man... (2) man against God",
+            plain: "The main problem isn't that Jesus lived 2,000 years ago; it's that sinful humans rebel against a holy God.",
+            ao1: "Barth emphasizes the 'infinite qualitative distinction' between transcendent God and humanity, deepened by human sinfulness—acting against the will and command of God. While God is 'for man' in grace, fallen humans stand in disorder 'against God'.",
+            terms: ["Infinite qualitative distinction", "Sin as disobedience", "Transcendence", "Grace"],
+            hookTitle: "SIN IS THE GAP",
+            hookDesc: "Our rebellion—not 2,000 years of history—separates us."
+          },
+          {
+            title: "2. The Cross Confronts Our Guilt ('Against Us')",
+            quote: "The 'for us' of the cross includes the terrible 'against us'",
+            plain: "Before the cross feels like good news, it exposes how guilty we are—because Jesus had to die for our sin.",
+            ao1: "As 'the judge judged in our place', Jesus's crucifixion reveals the seriousness of human guilt (Romans 3:10–18). God's judgement falls against our sinful nature so that our rebellion can be dealt with justly.",
+            terms: ["Judge judged in our place", "Human guilt", "Divine judgement", "Romans 3:10–18"],
+            hookTitle: "HARD TRUTH",
+            hookDesc: "The cross shows how serious our sin really is."
+          },
+          {
+            title: "3. Judgement Finished Once for All",
+            quote: "we have died in and with him... judgment, death and end have come to us once for all",
+            plain: "Because Jesus took our sentence on the cross, the punishment for our sin is finished forever.",
+            ao1: "Through Jesus's substitutionary death, humanity's old sinful existence has been judged once and for all. In Christ, God takes full responsibility for reconciling fallen humanity, clearing the way for new life.",
+            terms: ["Substitution", "Objective events", "Reconciliation", "Salvation history"],
+            hookTitle: "PAID IN FULL",
+            hookDesc: "Our judgement is over once and for all in Christ."
+          }
+        ],
+        question: "Clarify the ideas illustrated in this passage about the meaning of the cross for humanity. [10]"
+      },
+      {
+        id: 14,
+        section: "3. The Verdict of the Father",
+        ref: "IV.1, 283–284",
+        opening: "Anything beyond judgment must meet...",
+        keyMessage: "The resurrection is God the Father's new, historical act that validates Jesus's death, pronounces God's 'Yes' of forgiveness, and gives believers hope until Christ returns.",
+        segments: [
+          "Anything beyond judgment must meet the following: (1) It must be an act of the same God. (2) It must be actual and revealed in a distinct and new act of God... This event is, of course, the resurrection: (1) The raising of Christ is an act of God. It does not have any element of human willing... (2) It is an autonomous, new act of God... The resurrection is the great verdict of God.",
+          "(3) The connection of the crucifixion and resurrection is the Yes of the reconciling will of God... The one concerns our trespasses, the other our justification.",
+          "Jesus Christ is the absolute and final future of humanity... We emphasize not the 'not yet' but the 'already.' The one crucified and risen Jesus Christ is the object of New Testament faith and the content of New Testament hope. The death of Jesus Christ is not an end but a beginning."
+        ],
+        points: [
+          {
+            title: "1. The Resurrection as God's Sovereign Verdict",
+            quote: "raising of Christ is an act of God... without any element of human willing... great verdict of God",
+            plain: "Humans played zero part in raising Jesus; God the Father raised him to announce that Jesus's sacrifice succeeded.",
+            ao1: "Barth insists that the resurrection was an objective historical event and a sovereign act of God's grace (Romans 3:28), completely independent of human effort. It is the Father's 'great verdict' confirming Jesus as true Son and Saviour.",
+            terms: ["Objective events", "Grace alone", "Resurrection", "Revelation"],
+            hookTitle: "GOD'S VERDICT",
+            hookDesc: "God raises Jesus alone to prove the cross worked."
+          },
+          {
+            title: "2. Good Friday & Easter: God's 'Yes' of Justification",
+            quote: "Yes of the reconciling will of God... one concerns our trespasses, the other our justification",
+            plain: "The cross dealt with our sin; the resurrection declared us forgiven and right with God.",
+            ao1: "Together, Jesus's death and resurrection accomplish reconciliation: the cross bears the punishment for our trespasses, while the resurrection brings justification and forgiveness as a free gift from God.",
+            terms: ["Reconciliation", "Justification", "Substitution", "Free gift"],
+            hookTitle: "GOD'S BIG 'YES'",
+            hookDesc: "Cross removes sin; resurrection declares us forgiven."
+          },
+          {
+            title: "3. Faith & Hope in the Risen Christ ('Already')",
+            quote: "We emphasize not the 'not yet' but the 'already'... object of New Testament faith",
+            plain: "Because Jesus is already risen, Christians live with confidence right now while waiting for his return.",
+            ao1: "Reflecting the Reformed emphasis on faith alone, Christians receive salvation by trusting in the crucified and risen Jesus Christ. Because reconciliation has already been achieved objectively in history, death is a beginning rather than the end.",
+            terms: ["Faith alone", "Reformed tradition", "Salvation history", "Objective reality"],
+            hookTitle: "ALREADY WON",
+            hookDesc: "Salvation is already secured; we live in hope."
+          }
+        ],
+        question: "Clarify the ideas illustrated in this passage about the significance of the resurrection in Barth’s theology. [10]"
+      },
+      {
+        id: 15,
+        section: "3. The Verdict of the Father",
+        ref: "IV.1, 284–355",
+        opening: "(4) The resurrection happened in the human...",
+        keyMessage: "Because the resurrection happened in real history, the living Jesus Christ is the one Word of God whom the Church trusts and obeys in life and death.",
+        segments: [
+          "(4) The resurrection happened in the human sphere and time, as an actual event in the world with an objective content. He appeared to his disciples... So it was the laying of a foundation, by a series of appearances, which fashioned an object of faith.",
+          "(5) These two acts (crucifixion and resurrection) are one act of one God, one Jesus Christ, and one goal of reconciliation... He is the One Word of God that we must hear, that we must trust and obey, both in life and in death.",
+          "(5) The crucified and risen Christ is God's YES to man... (4) If he is not risen, our preaching and faith are futile... (2) It is the ontic and noetic basis of our being. (1) The resurrection was a free act of the grace of God. It is of this act that when we say 'Jesus lives' and can continue 'and I with him.'"
+        ],
+        points: [
+          {
+            title: "1. Objective Historical Reality of Easter",
+            quote: "actual event in the world with an objective content... If he is not risen, our preaching and faith are futile",
+            plain: "Easter was a real event in time and space where the disciples met the risen Jesus—without it, Christianity collapses.",
+            ao1: "Barth firmly defends the objective reality of the biblical accounts: the incarnation, death, and resurrection of Jesus were real historical events, not mere symbols. Without the concrete Easter appearances, Christian faith has no foundation.",
+            terms: ["Objective reality", "Objective events", "Time and space", "Scripture"],
+            hookTitle: "REAL EASTER",
+            hookDesc: "Jesus really rose in history—without it, faith is empty."
+          },
+          {
+            title: "2. Jesus Christ: The One Word of God",
+            quote: "He is the One Word of God that we must hear, that we must trust and obey, both in life and in death",
+            plain: "Jesus himself is God's single, unmistakable message to humanity that calls for our personal trust and obedience.",
+            ao1: "For Barth, theology is Christology: God reveals himself solely through the Word of God attested in Scripture. Humanity must have a personal encounter with Jesus and respond to him in faith alone to receive salvation.",
+            terms: ["Word of God", "Theology is Christology", "Faith alone", "Revelation"],
+            hookTitle: "ONE WORD",
+            hookDesc: "Hear, trust, and obey Jesus—God's sole revelation."
+          },
+          {
+            title: "3. Salvation by Grace: 'Jesus Lives, and I With Him'",
+            quote: "free act of the grace of God... 'Jesus lives' and can continue 'and I with him'",
+            plain: "Because Jesus rose by God's free grace, believers share in his new life both now and forever.",
+            ao1: "Summing up his Reformed theology of grace alone (Romans 3:28), Barth concludes that resurrection life is a free gift from God. As both the 'ontic' (real) and 'noetic' (known) basis of our existence, the risen Christ unites believers to himself.",
+            terms: ["Grace alone", "Reformed tradition", "Reconciliation", "Salvation history"],
+            hookTitle: "NEW LIFE",
+            hookDesc: "By God's free grace, Jesus lives—and we live with him."
+          }
+        ],
+        question: "Clarify the ideas illustrated in this passage about Barth’s understanding of the risen Christ and Christian faith. [10]"
+      }
+    ];
+
+    // App State
+    let currentParagraphIndex = 0;
+    let currentTab = "extract"; // 'extract' | 'details' | 'memory' | 'practice' | 'all'
+    let activeHighlightIndex = null; // 0, 1, 2, or null
+    let searchQuery = "";
+    let focusMode = false;
+    // Track checklist completion per paragraph id: { [id]: [bool, bool, bool] }
+    const checklistState = {};
+    // Track model skeleton expansion per paragraph id
+    const modelOpenState = {};
+
+    // DOM Elements
+    const sidebar = document.getElementById("sidebar");
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const sidebarList = document.getElementById("sidebarList");
+    const paragraphSearch = document.getElementById("paragraphSearch");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const focusModeToggle = document.getElementById("focusModeToggle");
+    const focusModeLabel = document.getElementById("focusModeLabel");
+    const headerProgressBadge = document.getElementById("headerProgressBadge");
+    const sectionBadge = document.getElementById("sectionBadge");
+    const refBadge = document.getElementById("refBadge");
+    const paragraphHeading = document.getElementById("paragraphHeading");
+    const contentStage = document.getElementById("contentStage");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const bottomPrevBtn = document.getElementById("bottomPrevBtn");
+    const bottomNextBtn = document.getElementById("bottomNextBtn");
+    const tabButtons = document.querySelectorAll(".view-tab");
+
+    // Color themes for Points 1, 2, 3
+    const pointColors = [
+      {
+        name: "Royal Blue",
+        primary: "#1D4ED8",
+        bgSoft: "#EFF6FF",
+        bgBadge: "#DBEAFE",
+        border: "#BFDBFE",
+        textDark: "#1E3A8A",
+        segClass: "segment-1"
+      },
+      {
+        name: "Berry",
+        primary: "#9D174D",
+        bgSoft: "#FDF2F8",
+        bgBadge: "#FCE7F3",
+        border: "#FBCFE8",
+        textDark: "#831843",
+        segClass: "segment-2"
+      },
+      {
+        name: "Forest Green",
+        primary: "#047857",
+        bgSoft: "#ECFDF5",
+        bgBadge: "#D1FAE5",
+        border: "#A7F3D0",
+        textDark: "#064E3B",
+        segClass: "segment-3"
+      }
+    ];
+
+    // Toggle Mobile Sidebar
+    function openMobileSidebar() {
+      sidebar.classList.remove("-translate-x-full");
+      sidebarBackdrop.classList.remove("hidden");
+    }
+
+    function closeMobileSidebar() {
+      sidebar.classList.add("-translate-x-full");
+      sidebarBackdrop.classList.add("hidden");
+    }
+
+    mobileMenuBtn.addEventListener("click", () => {
+      if (sidebar.classList.contains("-translate-x-full")) {
+        openMobileSidebar();
+      } else {
+        closeMobileSidebar();
+      }
+    });
+    sidebarBackdrop.addEventListener("click", closeMobileSidebar);
+
+    // Focus / Reading Mode Toggle
+    focusModeToggle.addEventListener("click", () => {
+      focusMode = !focusMode;
+      document.body.classList.toggle("focus-mode", focusMode);
+      focusModeToggle.setAttribute("aria-pressed", String(focusMode));
+      if (focusMode) {
+        focusModeLabel.textContent = "Exit Focus Mode";
+        focusModeToggle.classList.replace("bg-amber-500", "bg-emerald-400");
+        focusModeToggle.classList.replace("hover:bg-amber-400", "hover:bg-emerald-300");
+      } else {
+        focusModeLabel.textContent = "Focus / Reading Mode";
+        focusModeToggle.classList.replace("bg-emerald-400", "bg-amber-500");
+        focusModeToggle.classList.replace("hover:bg-emerald-300", "hover:bg-amber-400");
+      }
+    });
+
+    // Search / Filter
+    paragraphSearch.addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      clearSearchBtn.classList.toggle("hidden", searchQuery.length === 0);
+      renderSidebar();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchQuery = "";
+      paragraphSearch.value = "";
+      clearSearchBtn.classList.add("hidden");
+      renderSidebar();
+    });
+
+    // Render Left Sidebar Grouped by Section
+    function renderSidebar() {
+      const grouped = {};
+      paragraphsData.forEach((p, idx) => {
+        const matchesSearch =
+          !searchQuery ||
+          `paragraph ${p.id}`.includes(searchQuery) ||
+          String(p.id) === searchQuery ||
+          p.opening.toLowerCase().includes(searchQuery) ||
+          p.keyMessage.toLowerCase().includes(searchQuery) ||
+          p.section.toLowerCase().includes(searchQuery) ||
+          p.points.some(
+            (pt) =>
+              pt.title.toLowerCase().includes(searchQuery) ||
+              pt.terms.some((t) => t.toLowerCase().includes(searchQuery))
+          );
+
+        if (matchesSearch) {
+          if (!grouped[p.section]) grouped[p.section] = [];
+          grouped[p.section].push({ ...p, idx });
+        }
+      });
+
+      const sections = Object.keys(grouped);
+      if (sections.length === 0) {
+        sidebarList.innerHTML = `
+          <div class="p-4 text-center text-sm text-slate-600 bg-white rounded-xl border border-slate-200">
+            No paragraphs match "<strong>${escapeHtml(searchQuery)}</strong>".
+          </div>
+        `;
+        return;
+      }
+
+      sidebarList.innerHTML = sections
+        .map((secTitle) => {
+          const itemsHtml = grouped[secTitle]
+            .map((item) => {
+              const isSelected = item.idx === currentParagraphIndex;
+              return `
+                <button
+                  type="button"
+                  onclick="selectParagraph(${item.idx})"
+                  class="w-full text-left px-3.5 py-3 rounded-xl transition flex items-start gap-2.5 border ${
+                    isSelected
+                      ? "bg-[#162B4D] text-white border-[#162B4D] shadow-sm"
+                      : "bg-white hover:bg-amber-50/80 text-[#162B4D] border-slate-200"
+                  }"
+                >
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-extrabold shrink-0 mt-0.5 ${
+                    isSelected
+                      ? "bg-amber-400 text-[#162B4D]"
+                      : "bg-slate-200 text-[#162B4D]"
+                  }">
+                    ${item.id}
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-xs font-bold uppercase tracking-wide ${
+                      isSelected ? "text-amber-300" : "text-slate-500"
+                    }">
+                      Paragraph ${item.id}
+                    </span>
+                    <span class="block text-sm font-semibold leading-snug truncate">
+                      “${escapeHtml(item.opening)}”
+                    </span>
+                  </span>
+                </button>
+              `;
+            })
+            .join("");
+
+          return `
+            <div>
+              <h3 class="px-2 mb-2 text-xs font-extrabold uppercase tracking-wider text-slate-600">
+                ${escapeHtml(secTitle)}
+              </h3>
+              <div class="space-y-1.5">
+                ${itemsHtml}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // Select a Paragraph
+    window.selectParagraph = function (idx) {
+      currentParagraphIndex = idx;
+      activeHighlightIndex = null;
+      closeMobileSidebar();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    // Prev / Next handlers
+    function goPrev() {
+      if (currentParagraphIndex > 0) {
+        selectParagraph(currentParagraphIndex - 1);
+      }
+    }
+    function goNext() {
+      if (currentParagraphIndex < paragraphsData.length - 1) {
+        selectParagraph(currentParagraphIndex + 1);
+      }
+    }
+    prevBtn.addEventListener("click", goPrev);
+    bottomPrevBtn.addEventListener("click", goPrev);
+    nextBtn.addEventListener("click", goNext);
+    bottomNextBtn.addEventListener("click", goNext);
+
+    // Tab switching
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentTab = btn.getAttribute("data-tab");
+        renderTabs();
+        renderContent();
+      });
+    });
+
+    function renderTabs() {
+      tabButtons.forEach((btn) => {
+        const tabName = btn.getAttribute("data-tab");
+        const isActive = tabName === currentTab;
+        btn.setAttribute("aria-selected", String(isActive));
+        if (isActive) {
+          btn.className =
+            "view-tab flex-1 min-w-[140px] px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 bg-[#162B4D] text-white shadow-sm";
+        } else {
+          btn.className =
+            "view-tab flex-1 min-w-[140px] px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 bg-white/80 text-[#162B4D] hover:bg-white border border-slate-200";
+        }
+      });
+    }
+
+    // Toggle Segment Highlight in View 1
+    window.toggleSegment = function (segIdx) {
+      activeHighlightIndex = activeHighlightIndex === segIdx ? null : segIdx;
+      renderContent();
+    };
+
+    // Toggle Checklist item in View 4
+    window.toggleCheckItem = function (paraId, itemIdx) {
+      if (!checklistState[paraId]) {
+        checklistState[paraId] = [false, false, false];
+      }
+      checklistState[paraId][itemIdx] = !checklistState[paraId][itemIdx];
+      renderContent();
+    };
+
+    // Toggle Model Skeleton in View 4
+    window.toggleModelSkeleton = function (paraId) {
+      modelOpenState[paraId] = !modelOpenState[paraId];
+      renderContent();
+    };
+
+    // Build View 1: Extract & Key Message
+    function buildExtractView(p) {
+      const segmentsHtml = p.segments
+        .map((segText, idx) => {
+          const color = pointColors[idx];
+          const isActive = activeHighlightIndex === idx;
+          return `<span
+            onclick="toggleSegment(${idx})"
+            role="button"
+            tabindex="0"
+            onkeydown="if(event.key==='Enter'||event.key===' ')toggleSegment(${idx})"
+            title="Click to highlight Point ${idx + 1}"
+            class="segment-span ${color.segClass} ${isActive ? "active-seg" : ""}"
+          ><strong class="inline-block px-1.5 py-0.2 mr-1 rounded text-xs font-extrabold text-white" style="background-color:${color.primary}">[${idx + 1}]</strong>${escapeHtml(segText)}</span>`;
+        })
+        .join(" ");
+
+      const cardsHtml = p.points
+        .map((pt, idx) => {
+          const color = pointColors[idx];
+          const isSelected = activeHighlightIndex === idx;
+          return `
+            <div
+              onclick="toggleSegment(${idx})"
+              role="button"
+              tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' ')toggleSegment(${idx})"
+              class="cursor-pointer rounded-2xl p-5 transition border-2 bg-white shadow-sm"
+              style="border-color: ${isSelected ? color.primary : color.border}; background-color: ${isSelected ? color.bgSoft : "#FFFFFF"};"
+            >
+              <div class="flex items-center gap-2.5 mb-2">
+                <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold text-white shrink-0" style="background-color:${color.primary}">
+                  ${idx + 1}
+                </span>
+                <h4 class="font-bold text-base" style="color:${color.primary}">
+                  ${escapeHtml(pt.title.replace(/^\d+\.\s*/, ""))}
+                </h4>
+              </div>
+              <p class="text-sm text-[#162B4D] leading-relaxed">
+                <span class="font-bold text-slate-700">Plain English:</span> ${escapeHtml(pt.plain)}
+              </p>
+            </div>
+          `;
+        })
+        .join("");
+
+      return `
+        <section aria-label="Extract and Key Message" class="space-y-6">
+          <!-- Golden Key Message Banner -->
+          <div class="rounded-2xl bg-amber-50 border-l-8 border-amber-500 p-5 sm:p-6 shadow-sm">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-amber-900 mb-1">
+              <i class="fa-solid fa-star mr-1.5 text-amber-600"></i>Key Message in One Sentence
+            </p>
+            <p class="text-lg sm:text-xl font-bold text-[#162B4D] leading-snug">
+              ${escapeHtml(p.keyMessage)}
+            </p>
+          </div>
+
+          <!-- Annotated Anthology Passage -->
+          <div class="rounded-2xl bg-white border border-slate-300 p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-600">
+                Annotated Anthology Text (3 AO1 Springboards)
+              </h3>
+              <span class="text-xs font-medium text-slate-500">
+                <i class="fa-solid fa-hand-pointer mr-1"></i>Click any highlighted section or card to focus
+              </span>
+            </div>
+
+            <blockquote class="extract-text text-lg sm:text-xl text-[#162B4D] leading-loose font-normal">
+              “${segmentsHtml}”
+            </blockquote>
+          </div>
+
+          <!-- 3 Interactive Plain-English Springboard Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${cardsHtml}
+          </div>
+        </section>
+      `;
+    }
+
+    // Build View 2: Level 3 (7–10 Marks) AO1 Details
+    function buildDetailsView(p) {
+      const cardsHtml = p.points
+        .map((pt, idx) => {
+          const color = pointColors[idx];
+          const termsHtml = pt.terms
+            .map(
+              (term) => `
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold" style="background-color:${color.bgBadge}; color:${color.textDark}">
+                ${escapeHtml(term)}
+              </span>
+            `
+            )
+            .join("");
+
+          return `
+            <article class="rounded-2xl bg-white border border-slate-300 overflow-hidden shadow-sm flex flex-col justify-between" style="border-top: 6px solid ${color.primary};">
+              <div class="p-6 space-y-4">
+                <h3 class="text-lg font-extrabold" style="color:${color.primary}">
+                  ${escapeHtml(pt.title)}
+                </h3>
+
+                <!-- Extract Link Box -->
+                <div class="rounded-xl p-3.5 border" style="background-color:${color.bgSoft}; border-color:${color.border};">
+                  <p class="text-xs font-extrabold uppercase tracking-wider mb-1" style="color:${color.textDark}">
+                    <i class="fa-solid fa-quote-left mr-1"></i>Extract Link
+                  </p>
+                  <p class="text-sm italic font-medium text-[#162B4D]">
+                    “${escapeHtml(pt.quote)}”
+                  </p>
+                </div>
+
+                <!-- Plain English Translation -->
+                <div>
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">
+                    Plain English Translation
+                  </p>
+                  <p class="text-sm font-medium text-slate-800">
+                    ${escapeHtml(pt.plain)}
+                  </p>
+                </div>
+
+                <!-- Developed AO1 Explanation -->
+                <div>
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">
+                    Developed AO1 (Edexcel Specification)
+                  </p>
+                  <p class="ao1-body text-sm sm:text-base text-[#162B4D] leading-relaxed">
+                    ${escapeHtml(pt.ao1)}
+                  </p>
+                </div>
+              </div>
+
+              <!-- Key AO1 Terms Footer -->
+              <div class="px-6 py-4 bg-slate-50 border-t border-slate-200">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+                  Key AO1 Terms
+                </p>
+                <div class="flex flex-wrap gap-1.5">
+                  ${termsHtml}
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      return `
+        <section aria-label="Level 3 AO1 Details" class="space-y-5">
+          <div class="rounded-2xl bg-[#162B4D] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold">
+                Level 3 (7–10 Marks) Detailed AO1 Breakdown
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-300">
+                Edexcel Clarify Criteria: Link directly to extract quotes + develop key religious ideas + sustain specialist AO1 terminology.
+              </p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-[#162B4D]">
+              Pure Karl Barth AO1
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            ${cardsHtml}
+          </div>
+        </section>
+      `;
+    }
+
+    // Build View 3: Visual Memory Map
+    function buildMemoryMapView(p) {
+      const stepsHtml = p.points
+        .map((pt, idx) => {
+          const color = pointColors[idx];
+          const arrowHtml =
+            idx < 2
+              ? `
+                <div class="hidden lg:flex items-center justify-center text-amber-600 text-2xl px-1">
+                  <i class="fa-solid fa-arrow-right"></i>
+                </div>
+                <div class="flex lg:hidden items-center justify-center text-amber-600 text-xl py-1">
+                  <i class="fa-solid fa-arrow-down"></i>
+                </div>
+              `
+              : "";
+
+          return `
+            <div class="flex-1 rounded-2xl p-6 sm:p-7 text-white shadow-md flex flex-col items-center text-center justify-between" style="background-color:${color.primary};">
+              <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center text-2xl font-black mb-4 shadow" style="color:${color.primary};">
+                ${idx + 1}
+              </div>
+              <p class="text-xs font-extrabold uppercase tracking-widest opacity-90 mb-1">
+                Step ${idx + 1} Anchor
+              </p>
+              <h4 class="text-xl sm:text-2xl font-extrabold tracking-tight mb-3">
+                ${escapeHtml(pt.hookTitle)}
+              </h4>
+              <p class="text-base sm:text-lg font-medium leading-snug opacity-95">
+                ${escapeHtml(pt.hookDesc)}
+              </p>
+              <div class="mt-5 pt-3 border-t border-white/25 w-full">
+                <p class="text-xs font-semibold opacity-90">
+                  Key Term: <span class="underline">${escapeHtml(pt.terms[0])}</span>
+                </p>
+              </div>
+            </div>
+            ${arrowHtml}
+          `;
+        })
+        .join("");
+
+      const summaryFlow = p.points.map((pt) => pt.hookTitle).join("  →  ");
+
+      return `
+        <section aria-label="Visual Memory Map" class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xl font-extrabold text-[#162B4D]">
+              3-Step Visual Memory Map (Paragraph ${p.id})
+            </h3>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-900">
+              High-Contrast Step-by-Step Flow
+            </span>
+          </div>
+
+          <div class="flex flex-col lg:flex-row items-stretch gap-3">
+            ${stepsHtml}
+          </div>
+
+          <!-- Bottom Quick Recall Strip -->
+          <div class="rounded-2xl bg-[#162B4D] text-white p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-amber-400 text-[#162B4D] flex items-center justify-center text-lg font-bold shrink-0">
+                <i class="fa-solid fa-bolt"></i>
+              </span>
+              <div>
+                <p class="text-xs font-extrabold uppercase tracking-wider text-amber-400">
+                  Quick Recall Chain
+                </p>
+                <p class="text-base sm:text-lg font-extrabold tracking-wide">
+                  ${escapeHtml(summaryFlow)}
+                </p>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 text-center sm:text-right">
+              3 Anchors = 3 Developed AO1 Paragraphs in your exam!
+            </p>
+          </div>
+        </section>
+      `;
+    }
+
+    // Build View 4: 10-Mark Clarify Practice
+    function buildPracticeView(p) {
+      if (!checklistState[p.id]) {
+        checklistState[p.id] = [false, false, false];
+      }
+      const checks = checklistState[p.id];
+      const completedCount = checks.filter(Boolean).length;
+      const isModelOpen = Boolean(modelOpenState[p.id]);
+
+      const checklistRowsHtml = p.points
+        .map((pt, idx) => {
+          const color = pointColors[idx];
+          const isChecked = checks[idx];
+          return `
+            <label
+              onclick="toggleCheckItem(${p.id}, ${idx})"
+              class="cursor-pointer rounded-xl p-4 border-2 transition flex items-start gap-3.5 ${
+                isChecked ? "bg-emerald-50/70 border-emerald-500" : "bg-white border-slate-200 hover:border-slate-300"
+              }"
+            >
+              <input
+                type="checkbox"
+                ${isChecked ? "checked" : ""}
+                onchange="event.stopPropagation(); toggleCheckItem(${p.id}, ${idx})"
+                class="mt-1 w-5 h-5 rounded accent-emerald-600 cursor-pointer shrink-0"
+              />
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold text-white" style="background-color:${color.primary}">
+                    Exam Paragraph ${idx + 1}
+                  </span>
+                  <span class="font-bold text-sm text-[#162B4D]">
+                    ${escapeHtml(pt.title.replace(/^\d+\.\s*/, ""))}
+                  </span>
+                </div>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  Quote <span class="italic font-semibold text-[#162B4D]">“${escapeHtml(pt.quote)}”</span> → explain using specialist terms:
+                  <strong style="color:${color.primary}">${escapeHtml(pt.terms.slice(0, 2).join(", "))}</strong>.
+                </p>
+              </div>
+            </label>
+          `;
+        })
+        .join("");
+
+      const modelSkeletonHtml = p.points
+        .map((pt, idx) => {
+          const color = pointColors[idx];
+          return `
+            <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-1.5">
+              <p class="text-xs font-extrabold uppercase tracking-wider" style="color:${color.primary}">
+                Paragraph ${idx + 1} Structure (${escapeHtml(pt.title.replace(/^\d+\.\s*/, ""))})
+              </p>
+              <p class="text-sm text-[#162B4D] leading-relaxed">
+                <strong>1. Point &amp; Quote:</strong> In this extract, Barth highlights <em>${escapeHtml(pt.title.replace(/^\d+\.\s*/, "").toLowerCase())}</em> when he writes, <span class="italic">“${escapeHtml(pt.quote)}”</span>.
+              </p>
+              <p class="text-sm text-[#162B4D] leading-relaxed">
+                <strong>2. AO1 Development:</strong> ${escapeHtml(pt.ao1)}
+              </p>
+            </div>
+          `;
+        })
+        .join("");
+
+      return `
+        <section aria-label="10-Mark Clarify Practice" class="space-y-6">
+          <!-- Exam Prompt Card -->
+          <div class="rounded-2xl bg-[#162B4D] text-white p-6 sm:p-8 shadow-md">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">
+                Sample Edexcel 10-Mark ‘Clarify’ Question (AO1 Only)
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                Target: Level 3 (7–10 Marks)
+              </span>
+            </div>
+            <p class="text-xl sm:text-2xl font-bold leading-snug text-white">
+              “${escapeHtml(p.question)}”
+            </p>
+          </div>
+
+          <!-- Interactive Level 3 Self-Check Builder -->
+          <div class="rounded-2xl bg-[#F4F2EC] border border-slate-300 p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-extrabold text-[#162B4D]">
+                  Level 3 Self-Check Plan (Tick Off Your 3 Paragraphs)
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600">
+                  Make sure every paragraph links to an extract quote and uses specialist AO1 terminology.
+                </p>
+              </div>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-extrabold ${
+                completedCount === 3
+                  ? "bg-emerald-600 text-white"
+                  : "bg-white text-[#162B4D] border border-slate-300"
+              }">
+                ${completedCount} / 3 Points Checked
+              </span>
+            </div>
+
+            <div class="space-y-3">
+              ${checklistRowsHtml}
+            </div>
+          </div>
+
+          <!-- Expandable Model Level 3 Paragraph Skeleton -->
+          <div class="rounded-2xl bg-white border border-slate-300 overflow-hidden shadow-sm">
+            <button
+              type="button"
+              onclick="toggleModelSkeleton(${p.id})"
+              aria-expanded="${isModelOpen}"
+              class="w-full px-6 py-4 text-left flex items-center justify-between gap-3 bg-amber-50 hover:bg-amber-100/80 transition font-bold text-[#162B4D]"
+            >
+              <span class="flex items-center gap-2.5">
+                <i class="fa-solid fa-wand-magic-sparkles text-amber-600"></i>
+                <span>View Model Level 3 Paragraph Skeleton (PEEL / Quote + AO1)</span>
+              </span>
+              <i class="fa-solid ${isModelOpen ? "fa-chevron-up" : "fa-chevron-down"} text-slate-600"></i>
+            </button>
+
+            ${
+              isModelOpen
+                ? `<div class="p-6 bg-slate-50 border-t border-slate-200 space-y-3">${modelSkeletonHtml}</div>`
+                : ""
+            }
+          </div>
+        </section>
+      `;
+    }
+
+    // Render Main Content Area
+    function renderContent() {
+      const p = paragraphsData[currentParagraphIndex];
+
+      // Update Header & Badges
+      headerProgressBadge.textContent = `Paragraph ${p.id} of ${paragraphsData.length}`;
+      sectionBadge.textContent = p.section;
+      refBadge.textContent = p.ref;
+      paragraphHeading.textContent = `Paragraph ${p.id} — “${p.opening}”`;
+
+      // Update Prev / Next Button states
+      const isFirst = currentParagraphIndex === 0;
+      const isLast = currentParagraphIndex === paragraphsData.length - 1;
+      prevBtn.disabled = isFirst;
+      bottomPrevBtn.disabled = isFirst;
+      nextBtn.disabled = isLast;
+      bottomNextBtn.disabled = isLast;
+
+      // Render active tab view
+      if (currentTab === "extract") {
+        contentStage.innerHTML = buildExtractView(p);
+      } else if (currentTab === "details") {
+        contentStage.innerHTML = buildDetailsView(p);
+      } else if (currentTab === "memory") {
+        contentStage.innerHTML = buildMemoryMapView(p);
+      } else if (currentTab === "practice") {
+        contentStage.innerHTML = buildPracticeView(p);
+      } else {
+        // All-in-One Scroll view
+        contentStage.innerHTML = `
+          ${buildExtractView(p)}
+          <hr class="border-slate-300" />
+          ${buildDetailsView(p)}
+          <hr class="border-slate-300" />
+          ${buildMemoryMapView(p)}
+          <hr class="border-slate-300" />
+          ${buildPracticeView(p)}
+        `;
+      }
+    }
+
+    function renderAll() {
+      renderSidebar();
+      renderTabs();
+      renderContent();
+    }
+
+    // Utility to prevent HTML injection
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Keyboard arrow shortcuts when not typing in an input
+    document.addEventListener("keydown", (e) => {
+      if (document.activeElement && ["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+        return;
+      }
+      if (e.key === "ArrowLeft") {
+        goPrev();
+      } else if (e.key === "ArrowRight") {
+        goNext();
+      }
+    });
+
+    // Initial render
+    renderAll();
+  </script>
+</body>
+</html>
